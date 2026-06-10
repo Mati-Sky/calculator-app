@@ -1,6 +1,6 @@
 import tkinter as tk
 
-# ------------------ FUNCTIONS ------------------ #
+# FUNCTIONS #
 
 def add_to_input(value):
     global expression
@@ -16,13 +16,12 @@ def calculate():
 
         expression = expression.replace('%', '/100')
 
-        result = eval(expression)  # ← KEEP as number first
+        result = eval(expression)  # to keep evaluation as number first
 
-        # Fix: convert 3.0 → 3
         if isinstance(result, float) and result.is_integer():
             result = int(result)
 
-        result = str(result)  # ← convert AFTER fixing
+        result = str(result)  # convert to string after fixing
 
         input_text.set(result)
         expression = result
@@ -44,15 +43,12 @@ def backspace():
     expression = expression[:-1]
     input_text.set(expression)
 
-
-
-
-# ------------------ UI SETUP ------------------ #
+# UI SETUP  #
 
 window = tk.Tk()
 window.title("Sky's Calculator")
 window.geometry("350x400")
-window.configure(bg="#0f172a")  # dark background
+window.configure(bg="#0f172a")  
 
 expression = ""
 input_text = tk.StringVar()
@@ -70,13 +66,11 @@ display = tk.Label(
 )
 display.grid(row=0, column=0, columnspan=4, sticky="nsew")
 
-# ------------------ COLORS ------------------ #
-
-num_color = "#14b8a6"   # teal
-op_color = "#334155"    # muted blue/gray
+num_color = "#14b8a6"   
+op_color = "#334155"    
 accent_color = "#22c55e"  # green (ONLY for =)
 
-# ------------------ BUTTON STYLE ------------------ #
+#  BUTTON STYLE  #
 
 btn_style = {
     "font": ("Segoe UI", 14),
@@ -113,7 +107,6 @@ for (text, row, col) in buttons:
         **btn_style
     ).grid(row=row, column=col, sticky="nsew")
 
-# ------------------ BOTTOM ROW FIX ------------------ #
 
 tk.Button(window, text="00", bg=num_color,
           command=lambda: add_to_input('00'), **btn_style)\
@@ -133,7 +126,7 @@ tk.Button(window, text="=", bg=accent_color,
           command=calculate, **btn_style)\
     .grid(row=5, column=3, sticky="nsew")
 
-# ------------------ GRID CONFIG ------------------ #
+#configure grid
 
 for i in range(6):
     window.grid_rowconfigure(i, weight=1)
@@ -141,7 +134,7 @@ for i in range(6):
 for i in range(4):
     window.grid_columnconfigure(i, weight=1)
 
-# ------------------ RUN ------------------ #
+#  RUN #
 
 if __name__ == "__main__":
     window.mainloop()
